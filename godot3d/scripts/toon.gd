@@ -14,6 +14,8 @@ static func apply(node: Node, rim := 0.4) -> int:   # 바꾼 재질 수를 돌�
 				m.specular_mode = BaseMaterial3D.SPECULAR_TOON
 				m.rim_enabled = true
 				m.rim = rim
+				if mi.mesh.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR:   # 정점 색으로 칠한 모델(D-356 찰흙 + 설정화 투사)
+					m.vertex_color_use_as_albedo = true
 				mi.set_surface_override_material(i, m)
 				n += 1
 	for c in node.get_children():
